@@ -1,0 +1,1023 @@
+<Window x:Class="SysCenter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="SysCenter"
+        Width="820" Height="540"
+        MinWidth="740" MinHeight="460"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        AllowsTransparency="False"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="44"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="NavStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" Background="Transparent"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FlatButton" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TitleBarButton" TargetType="Button">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource CardBorderBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TitleBarCloseButton" TargetType="Button" BasedOn="{StaticResource TitleBarButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#C42B1C"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+
+        <Style x:Key="MutedText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="12,0">
+            <TextBlock Text="SysCenter" VerticalAlignment="Center"
+                       FontSize="15" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextBrush}"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                <Button x:Name="ThemeBtn" Content="Тёмная тема"
+                        Style="{StaticResource TitleBarButton}"
+                        Width="Auto" Padding="12,0" FontSize="12"
+                        Margin="0,0,12,0"
+                        Click="ThemeBtn_Click"/>
+
+                <Button Style="{StaticResource TitleBarButton}"
+                        Margin="0,0,5,0"
+                        ToolTip="Свернуть"
+                        Click="Minimize_Click">
+                    <Viewbox Width="12" Height="12">
+                        <Canvas Width="12" Height="12">
+                            <Line X1="1.5" Y1="6" X2="10.5" Y2="6"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.3"
+                                  SnapsToDevicePixels="True"/>
+                        </Canvas>
+                    </Viewbox>
+                </Button>
+
+                <Button x:Name="MaxBtn"
+                        Style="{StaticResource TitleBarButton}"
+                        Margin="0,0,5,0"
+                        ToolTip="Развернуть"
+                        Click="Maximize_Click">
+                    <Viewbox Width="12" Height="12">
+                        <Canvas Width="12" Height="12">
+                            <Path x:Name="MaxIcon"
+                                  Data="M 1.5,1.5 L 10.5,1.5 L 10.5,10.5 L 1.5,10.5 Z"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.2"
+                                  SnapsToDevicePixels="True"/>
+                            <Path x:Name="RestoreIcon"
+                                  Data="M 3.5,1.5 L 10.5,1.5 L 10.5,8.5 M 1.5,3.5 L 8.5,3.5 L 8.5,10.5 L 1.5,10.5 Z"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.2"
+                                  Visibility="Collapsed"
+                                  SnapsToDevicePixels="True"/>
+                        </Canvas>
+                    </Viewbox>
+                </Button>
+
+                <Button Style="{StaticResource TitleBarCloseButton}"
+                        ToolTip="Закрыть"
+                        Click="Close_Click">
+                    <Viewbox Width="12" Height="12">
+                        <Canvas Width="12" Height="12">
+                            <Path Data="M 1.5,1.5 L 10.5,10.5 M 10.5,1.5 L 1.5,10.5"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.3"
+                                  SnapsToDevicePixels="True"/>
+                        </Canvas>
+                    </Viewbox>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="12,0,12,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Margin="0,4,8,0" x:Name="NavContainer">
+                <Border x:Name="NavIndicator"
+                        Background="{DynamicResource AccentSoftBrush}"
+                        CornerRadius="8"
+                        Height="34"
+                        VerticalAlignment="Top"
+                        HorizontalAlignment="Stretch"
+                        IsHitTestVisible="False"
+                        Panel.ZIndex="0">
+                    <Border.RenderTransform>
+                        <TranslateTransform Y="0"/>
+                    </Border.RenderTransform>
+                </Border>
+
+                <StackPanel x:Name="NavStackPanel" Panel.ZIndex="1">
+                    <RadioButton x:Name="NavStartup" Content="Автозагрузка"
+                                 Style="{StaticResource NavStyle}" GroupName="Nav"
+                                 IsChecked="True" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavCleanup" Content="Очистка"
+                                 Style="{StaticResource NavStyle}" GroupName="Nav"
+                                 Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavDisk" Content="Диск"
+                                 Style="{StaticResource NavStyle}" GroupName="Nav"
+                                 Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavMonitor" Content="Монитор"
+                                 Style="{StaticResource NavStyle}" GroupName="Nav"
+                                 Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavSystem" Content="Система"
+                                 Style="{StaticResource NavStyle}" GroupName="Nav"
+                                 Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavApps" Content="Приложения"
+                                 Style="{StaticResource NavStyle}" GroupName="Nav"
+                                 Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavSettings" Content="Настройки"
+                                 Style="{StaticResource NavStyle}" GroupName="Nav"
+                                 Checked="Nav_Checked"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Column="1">
+                <Grid x:Name="StartupPanel" Visibility="Visible">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                        <Button Content="Обновить" Style="{StaticResource FlatButton}"
+                                Click="RefreshStartup_Click"/>
+                        <TextBlock x:Name="StartupHint" Margin="10,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   FontSize="11"
+                                   Text="HKCU/HKLM Run и папка Startup"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="StartupList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource TextBrush}"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Command}"
+                                                           Foreground="{DynamicResource MutedBrush}"
+                                                           FontSize="11"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           Margin="0,2,0,0"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                    <TextBlock Text="{Binding Source}"
+                                                               Foreground="{DynamicResource MutedBrush}"
+                                                               FontSize="11"/>
+                                                    <TextBlock Text="  •  "
+                                                               Foreground="{DynamicResource MutedBrush}"
+                                                               FontSize="11"/>
+                                                    <TextBlock Text="{Binding StatusText}"
+                                                               Foreground="{DynamicResource AccentBrush}"
+                                                               FontSize="11"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <Button Grid.Column="1"
+                                                    Content="{Binding ActionText}"
+                                                    Style="{StaticResource FlatButton}"
+                                                    Click="ToggleStartup_Click"
+                                                    VerticalAlignment="Center"
+                                                    Margin="8,0,0,0"
+                                                    Visibility="{Binding CanToggle, Converter={StaticResource BoolToVis}}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="CleanupPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                        <Button x:Name="ScanBtn" Content="Сканировать"
+                                Style="{StaticResource FlatButton}"
+                                Click="ScanCleanup_Click"/>
+                        <Button Content="Очистить всё"
+                                Style="{StaticResource FlatButton}"
+                                Click="CleanCleanup_Click"
+                                Margin="8,0,0,0"/>
+                        <TextBlock x:Name="CleanupSummary"
+                                   Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   FontSize="11"
+                                   Text="Нажмите «Сканировать»"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="CleanupList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Margin="0,0,0,6" ToolTip="{Binding Path}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource TextBrush}"/>
+                                                <TextBlock Text="{Binding Description}"
+                                                           Foreground="{DynamicResource MutedBrush}"
+                                                           FontSize="11"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           Margin="0,2,0,0"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" HorizontalAlignment="Right"
+                                                        VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding SizeText}"
+                                                           Foreground="{DynamicResource TextBrush}"
+                                                           FontWeight="SemiBold"
+                                                           HorizontalAlignment="Right"/>
+                                                <TextBlock Text="{Binding CountText}"
+                                                           Foreground="{DynamicResource MutedBrush}"
+                                                           FontSize="11"
+                                                           HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                            <Button Grid.Column="2"
+                                                    Content="Очистить"
+                                                    Style="{StaticResource FlatButton}"
+                                                    Click="CleanCategory_Click"
+                                                    VerticalAlignment="Center"
+                                                    Margin="10,0,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- ДИСК -->
+                <Grid x:Name="DiskPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <WrapPanel Orientation="Horizontal" Margin="0,4,0,8">
+                        <ComboBox x:Name="DiskDriveCombo" Width="150"
+                                  Margin="0,0,8,4"
+                                  VerticalAlignment="Center"
+                                  SelectionChanged="DiskDrive_SelectionChanged"/>
+                        <Button Content="Выбрать папку" Style="{StaticResource FlatButton}"
+                                Margin="0,0,6,4" Click="PickFolder_Click"/>
+                        <Button x:Name="ScanDiskBtn" Content="Сканировать"
+                                Style="{StaticResource FlatButton}"
+                                Margin="0,0,6,4" Click="ScanDisk_Click"/>
+                        <Button x:Name="CancelDiskBtn" Content="Отмена"
+                                Style="{StaticResource FlatButton}"
+                                Margin="0,0,6,4" Click="CancelDiskScan_Click"
+                                IsEnabled="False"/>
+                        <Button x:Name="DiskBackBtn" Content="Назад"
+                                Style="{StaticResource FlatButton}"
+                                Margin="0,0,6,4" Click="DiskBack_Click"
+                                IsEnabled="False"/>
+                        <Button Content="Вверх" Style="{StaticResource FlatButton}"
+                                Margin="0,0,6,4" Click="DiskUp_Click"/>
+                        <Button Content="Топ файлов" Style="{StaticResource FlatButton}"
+                                Margin="0,0,6,4" Click="ShowTopFiles_Click"/>
+                        <Button Content="Список папок" Style="{StaticResource FlatButton}"
+                                Margin="0,0,6,4" Click="ShowFolders_Click"/>
+                    </WrapPanel>
+
+                    <StackPanel Grid.Row="1" Margin="0,0,0,6">
+                        <TextBlock x:Name="DiskPathText"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   FontSize="11"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <ProgressBar x:Name="DiskProgress" Height="4" Margin="0,4,0,0"
+                                     IsIndeterminate="False" Visibility="Collapsed"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBox x:Name="DiskSearchBox" Width="220"
+                                 KeyDown="DiskSearchBox_KeyDown"/>
+                        <Button Content="Найти" Style="{StaticResource FlatButton}"
+                                Margin="6,0,0,0" Click="SearchFiles_Click"/>
+                    </StackPanel>
+
+                    <ScrollViewer x:Name="DiskScroll" Grid.Row="3"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="DiskList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Margin="0,0,0,6"
+                                            MouseLeftButtonUp="DiskItem_MouseLeftButtonUp"
+                                            Cursor="Hand">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource TextBrush}"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding Path}"
+                                                               Foreground="{DynamicResource MutedBrush}"
+                                                               FontSize="11"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                                    <TextBlock Text="{Binding SizeText}"
+                                                               Foreground="{DynamicResource TextBrush}"
+                                                               FontWeight="SemiBold"
+                                                               HorizontalAlignment="Right"/>
+                                                    <TextBlock Text="{Binding CountText}"
+                                                               Foreground="{DynamicResource MutedBrush}"
+                                                               FontSize="11"
+                                                               HorizontalAlignment="Right"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <ProgressBar Grid.Row="1" Margin="0,8,0,0"
+                                                         Value="{Binding PercentOfTotal}"
+                                                         Maximum="100"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <ScrollViewer x:Name="TopFilesScroll" Grid.Row="3"
+                                  Visibility="Collapsed"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="TopFilesList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource TextBrush}"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding FullPath}"
+                                                           Foreground="{DynamicResource MutedBrush}"
+                                                           FontSize="11"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding SizeText}"
+                                                       Foreground="{DynamicResource TextBrush}"
+                                                       FontWeight="SemiBold"
+                                                       VerticalAlignment="Center"
+                                                       Margin="10,0"/>
+                                            <Button Grid.Column="2" Content="Открыть папку"
+                                                    Style="{StaticResource FlatButton}"
+                                                    Click="OpenFileLocation_Click"
+                                                    VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <ScrollViewer x:Name="SearchFilesScroll" Grid.Row="3"
+                                  Visibility="Collapsed"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="SearchFilesList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource TextBrush}"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding FullPath}"
+                                                           Foreground="{DynamicResource MutedBrush}"
+                                                           FontSize="11"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding SizeText}"
+                                                       Foreground="{DynamicResource TextBrush}"
+                                                       FontWeight="SemiBold"
+                                                       VerticalAlignment="Center"
+                                                       Margin="10,0"/>
+                                            <Button Grid.Column="2" Content="Открыть папку"
+                                                    Style="{StaticResource FlatButton}"
+                                                    Click="OpenFileLocation_Click"
+                                                    VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="MonitorPanel" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,4,0,0">
+                            <UniformGrid Rows="1" Columns="4" Margin="0,0,0,8">
+                                <Border Style="{StaticResource Card}" Margin="0,0,6,0">
+                                    <StackPanel>
+                                        <TextBlock Text="CPU" Style="{StaticResource MutedText}"/>
+                                        <TextBlock x:Name="CpuValue" FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}" Text="—"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Card}" Margin="0,0,6,0">
+                                    <StackPanel>
+                                        <TextBlock Text="RAM" Style="{StaticResource MutedText}"/>
+                                        <TextBlock x:Name="RamValue" FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}" Text="—"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Card}" Margin="0,0,6,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Диск" Style="{StaticResource MutedText}"/>
+                                        <TextBlock x:Name="DiskValue" FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}" Text="—"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock Text="Сеть / Ping" Style="{StaticResource MutedText}"/>
+                                        <TextBlock x:Name="NetValue" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}" Text="—"/>
+                                        <TextBlock x:Name="PingValue" FontSize="11"
+                                                   Foreground="{DynamicResource MutedBrush}" Text="Ping: —"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <Grid Height="210" Margin="0,0,0,8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,6,6">
+                                    <StackPanel>
+                                        <TextBlock Text="CPU, %" Style="{StaticResource MutedText}"/>
+                                        <Canvas x:Name="CpuCanvas" Height="70" SizeChanged="Graph_SizeChanged"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,0,6">
+                                    <StackPanel>
+                                        <TextBlock Text="RAM, %" Style="{StaticResource MutedText}"/>
+                                        <Canvas x:Name="RamCanvas" Height="70" SizeChanged="Graph_SizeChanged"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock Text="Сеть, КБ/с (синий — приём, зелёный — передача)"
+                                                   Style="{StaticResource MutedText}"/>
+                                        <Canvas x:Name="NetCanvas" Height="60" SizeChanged="Graph_SizeChanged"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="Топ процессов" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextBrush}"
+                                               Margin="0,0,0,6"/>
+                                    <ItemsControl x:Name="ProcessList">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="{DynamicResource CardBorderBrush}"
+                                                        BorderThickness="0,0,0,1"
+                                                        Padding="0,5">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="75"/>
+                                                            <ColumnDefinition Width="90"/>
+                                                            <ColumnDefinition Width="80"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding ProcessName}"
+                                                                   Foreground="{DynamicResource TextBrush}"
+                                                                   TextTrimming="CharacterEllipsis"/>
+                                                        <TextBlock Grid.Column="1" Text="{Binding CpuText}"
+                                                                   Foreground="{DynamicResource AccentBrush}"
+                                                                   HorizontalAlignment="Right"/>
+                                                        <TextBlock Grid.Column="2" Text="{Binding RamText}"
+                                                                   Foreground="{DynamicResource MutedBrush}"
+                                                                   HorizontalAlignment="Right"/>
+                                                        <Button Grid.Column="3" Content="Завершить"
+                                                                Style="{StaticResource FlatButton}"
+                                                                Padding="6,2" FontSize="10"
+                                                                Margin="6,0,0,0"
+                                                                Click="KillProcess_Click"
+                                                                Visibility="{Binding CanKill, Converter={StaticResource BoolToVis}}"/>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="SystemPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                        <Button x:Name="RefreshSystemBtn" Content="Обновить"
+                                Style="{StaticResource FlatButton}"
+                                Click="RefreshSystem_Click"/>
+                        <TextBlock x:Name="SystemStatusText"
+                                   Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   FontSize="11"
+                                   Text="Информация о железе"/>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,0,8,0">
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Процессор (CPU)" Style="{StaticResource MutedText}"/>
+                                        <TextBlock x:Name="CpuNameText" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}"
+                                                   Text="—" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                        <TextBlock x:Name="CpuDetailsText" FontSize="12"
+                                                   Foreground="{DynamicResource MutedBrush}"
+                                                   Text="—" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                    <Border x:Name="CpuTempBadge" Grid.Column="1"
+                                            CornerRadius="8" Padding="10,4"
+                                            VerticalAlignment="Top" Margin="10,0,0,0"
+                                            Background="#2D4CC38A">
+                                        <TextBlock x:Name="CpuTempText" FontSize="14" FontWeight="SemiBold"
+                                                   Text="н/д" Foreground="#4CC38A"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Видеокарта (GPU)" Style="{StaticResource MutedText}"/>
+                                        <TextBlock x:Name="GpuNameText" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}"
+                                                   Text="—" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                        <TextBlock x:Name="GpuDetailsText" FontSize="12"
+                                                   Foreground="{DynamicResource MutedBrush}"
+                                                   Text="" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                    <Border x:Name="GpuTempBadge" Grid.Column="1"
+                                            CornerRadius="8" Padding="10,4"
+                                            VerticalAlignment="Top" Margin="10,0,0,0"
+                                            Background="#2D4CC38A">
+                                        <TextBlock x:Name="GpuTempText" FontSize="14" FontWeight="SemiBold"
+                                                   Text="н/д" Foreground="#4CC38A"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,4,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Материнская плата" Style="{StaticResource MutedText}"/>
+                                        <TextBlock x:Name="MotherboardText" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}"
+                                                   Text="—" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="4,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Оперативная память" Style="{StaticResource MutedText}"/>
+                                        <TextBlock x:Name="RamText" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}"
+                                                   Text="—" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="Операционная система" Style="{StaticResource MutedText}"/>
+                                    <TextBlock x:Name="OsText" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextBrush}"
+                                               Text="—" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="AppsPanel" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,4,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="RefreshAppsBtn" Content="Обновить"
+                                Style="{StaticResource FlatButton}"
+                                Click="RefreshApps_Click"/>
+                        <CheckBox x:Name="OnlyGamesCheck" Grid.Column="1" Content="Только игры"
+                                  Margin="12,0,0,0" VerticalAlignment="Center"
+                                  Checked="AppsFilter_Changed"
+                                  Unchecked="AppsFilter_Changed"/>
+                        <TextBox x:Name="SearchBox" Grid.Column="2" Width="170"
+                                 Margin="12,0,0,0" VerticalAlignment="Center"
+                                 TextChanged="SearchBox_TextChanged"/>
+                        <TextBlock x:Name="AppsSummary" Grid.Column="3" Margin="12,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   FontSize="11" HorizontalAlignment="Right"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="AppsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid Width="34" Height="34" Margin="0,0,10,0"
+                                                  VerticalAlignment="Center">
+                                                <Image Source="{Binding Icon}" Width="32" Height="32"
+                                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                                       Visibility="{Binding IconVisibility}"/>
+                                                <Border Background="{DynamicResource AccentSoftBrush}"
+                                                        CornerRadius="6"
+                                                        Visibility="{Binding PlaceholderVisibility}">
+                                                    <TextBlock Text="{Binding InitialLetter}"
+                                                               FontSize="15" FontWeight="Bold"
+                                                               Foreground="{DynamicResource AccentBrush}"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Grid>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource TextBrush}"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Subtitle}"
+                                                           Foreground="{DynamicResource MutedBrush}"
+                                                           FontSize="11"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding InstallLocation}"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding SizeText}"
+                                                       Foreground="{DynamicResource MutedBrush}"
+                                                       FontSize="11" VerticalAlignment="Center"
+                                                       Margin="10,0"/>
+                                            <Button Grid.Column="3" Content="Удалить"
+                                                    Style="{StaticResource FlatButton}"
+                                                    Click="UninstallApp_Click"
+                                                    VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid x:Name="SettingsPanel" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,4,8,0">
+                            <TextBlock Text="Пресеты темы" Style="{StaticResource MutedText}" Margin="0,0,0,6"/>
+                            <WrapPanel Margin="0,0,0,12">
+                                <Button Content="Тёмная классика" Tag="Тёмная классика"
+                                        Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="Preset_Click"/>
+                                <Button Content="Синий градиент" Tag="Синий градиент"
+                                        Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="Preset_Click"/>
+                                <Button Content="Фиолетовый неон" Tag="Фиолетовый неон"
+                                        Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="Preset_Click"/>
+                                <Button Content="Закат" Tag="Закат"
+                                        Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="Preset_Click"/>
+                                <Button Content="Изумруд" Tag="Изумруд"
+                                        Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="Preset_Click"/>
+                                <Button Content="Светлая" Tag="Светлая"
+                                        Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="Preset_Click"/>
+                            </WrapPanel>
+
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="Глубокая настройка" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextBrush}"
+                                               Margin="0,0,0,8"/>
+                                    <UniformGrid Columns="2">
+                                        <StackPanel Margin="0,0,8,8">
+                                            <TextBlock Text="Фон — старт (#RRGGBB)"
+                                                       Style="{StaticResource MutedText}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="BgStartBox" TextChanged="SettingsInput_Changed"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,0,8">
+                                            <TextBlock Text="Фон — конец (#RRGGBB)"
+                                                       Style="{StaticResource MutedText}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="BgEndBox" TextChanged="SettingsInput_Changed"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,8,8">
+                                            <TextBlock Text="Акцент (#RRGGBB)"
+                                                       Style="{StaticResource MutedText}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="AccentBox" TextChanged="SettingsInput_Changed"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,0,8">
+                                            <TextBlock Text="Карточки (#RRGGBB)"
+                                                       Style="{StaticResource MutedText}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="CardBox" TextChanged="SettingsInput_Changed"/>
+                                        </StackPanel>
+                                    </UniformGrid>
+
+                                    <Grid Margin="0,4,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="45"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Угол градиента"
+                                                   Style="{StaticResource MutedText}"
+                                                   VerticalAlignment="Center"/>
+                                        <Slider x:Name="AngleSlider" Grid.Column="1"
+                                                Minimum="0" Maximum="360" Value="135"
+                                                ValueChanged="SettingsSlider_Changed"/>
+                                        <TextBlock x:Name="AngleValue" Grid.Column="2" Text="135°"
+                                                   Foreground="{DynamicResource TextBrush}"
+                                                   FontSize="11" HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="45"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Прозрачность карточек"
+                                                   Style="{StaticResource MutedText}"
+                                                   VerticalAlignment="Center"/>
+                                        <Slider x:Name="OpacitySlider" Grid.Column="1"
+                                                Minimum="0.3" Maximum="1.0" Value="1.0"
+                                                ValueChanged="SettingsSlider_Changed"/>
+                                        <TextBlock x:Name="OpacityValue" Grid.Column="2" Text="1.00"
+                                                   Foreground="{DynamicResource TextBrush}"
+                                                   FontSize="11" HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <TextBlock x:Name="SettingsStatus"
+                                               Style="{StaticResource MutedText}"
+                                               Text="Изменения применяются мгновенно и сохраняются автоматически"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="Экранный оверлей (поверх окон)" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextBrush}"
+                                               Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="OverlayEnabledCheck"
+                                              Content="Показывать оверлей с температурой и загрузкой CPU/GPU"
+                                              Checked="OverlaySetting_Changed"
+                                              Unchecked="OverlaySetting_Changed"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <TextBlock Text="Позиция:" Style="{StaticResource MutedText}"
+                                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <ComboBox x:Name="OverlayCornerCombo" Width="170"
+                                                  SelectionChanged="OverlaySetting_Changed">
+                                            <ComboBoxItem Content="Сверху справа" Tag="TopRight"/>
+                                            <ComboBoxItem Content="Сверху слева" Tag="TopLeft"/>
+                                            <ComboBoxItem Content="Снизу справа" Tag="BottomRight"/>
+                                            <ComboBoxItem Content="Снизу слева" Tag="BottomLeft"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0"
+                                               TextWrapping="Wrap"
+                                               Text="Клики проходят сквозь оверлей, фокус не забирается. Для игр используйте режим «Оконный без рамки» (Borderless), чтобы оверлей был поверх игры."/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="Автозапуск и трей" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextBrush}"
+                                               Margin="0,0,0,8"/>
+                                    <CheckBox x:Name="AutoStartCheck"
+                                              Content="Запускать SysCenter при входе в Windows (в трей)"
+                                              Checked="AutoStartSetting_Changed"
+                                              Unchecked="AutoStartSetting_Changed"/>
+                                    <CheckBox x:Name="CloseToTrayCheck"
+                                              Content="Закрывать окно в трей (по крестику)"
+                                              Margin="0,6,0,0"
+                                              Checked="CloseToTraySetting_Changed"
+                                              Unchecked="CloseToTraySetting_Changed"/>
+                                </StackPanel>
+                            </Border>
+
+                            <WrapPanel>
+                                <Button Content="Сохранить" Style="{StaticResource FlatButton}"
+                                        Margin="0,0,8,6" Click="SaveSettings_Click"/>
+                                <Button Content="Сбросить настройки" Style="{StaticResource FlatButton}"
+                                        Margin="0,0,8,6" Click="ResetSettings_Click"/>
+                                <Button Content="Экспорт настроек" Style="{StaticResource FlatButton}"
+                                        Margin="0,0,8,6" Click="ExportSettings_Click"/>
+                                <Button Content="Импорт настроек" Style="{StaticResource FlatButton}"
+                                        Margin="0,0,8,6" Click="ImportSettings_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
